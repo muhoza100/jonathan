@@ -1,0 +1,6 @@
+{
+  "name": "AVO",
+  "description": "AVO — Glassmorphic chat, music, social feed, and arena game workspace with Firebase persistence.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,746 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Public user profile visible to signed-in users without exposing PII.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "username": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 30
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "about": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 160
+        },
+        "avatarColor": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 20
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "username",
+        "displayName",
+        "about",
+        "avatarColor",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserPrivateAccount": {
+      "title": "UserPrivateAccount",
+      "description": "Private user account PII, AVO settings, seen stories, and music preferences.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 254
+        },
+        "dob": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "termsAccepted": {
+          "type": "boolean"
+        },
+        "settings": {
+          "type": "object",
+          "description": "User UI, privacy, chat, and notification preferences."
+        },
+        "seenStories": {
+          "type": "array",
+          "description": "Bounded list of seen story usernames (max 20)."
+        },
+        "likedTrackIds": {
+          "type": "array",
+          "description": "Bounded list of liked track IDs (max 50)."
+        },
+        "currentTrackId": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 64
+        },
+        "volume": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "email",
+        "dob",
+        "termsAccepted",
+        "settings",
+        "seenStories",
+        "likedTrackIds",
+        "currentTrackId",
+        "volume",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Chat": {
+      "title": "Chat",
+      "description": "A user's chat conversation thread.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "about": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 160
+        },
+        "muted": {
+          "type": "boolean"
+        },
+        "archived": {
+          "type": "boolean"
+        },
+        "blocked": {
+          "type": "boolean"
+        },
+        "unread": {
+          "type": "number"
+        },
+        "disappear": {
+          "type": "string",
+          "enum": ["Off", "24 hours", "7 days"]
+        },
+        "lastMessageText": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 500
+        },
+        "lastMessageTs": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "name",
+        "about",
+        "muted",
+        "archived",
+        "blocked",
+        "unread",
+        "disappear",
+        "lastMessageText",
+        "lastMessageTs",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "A single message inside a chat subcollection.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "chatId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "from": {
+          "type": "string",
+          "enum": ["in", "out"]
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "status": {
+          "type": "string",
+          "enum": ["sent", "delivered", "read"]
+        },
+        "star": {
+          "type": "boolean"
+        },
+        "reactions": {
+          "type": "array",
+          "description": "Bounded list of emoji reactions on the message (max 8)."
+        },
+        "ts": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "chatId",
+        "from",
+        "text",
+        "status",
+        "star",
+        "ts",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MusicTrack": {
+      "title": "MusicTrack",
+      "description": "A music track in the AVO library.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["public"]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "artist": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "playlist": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "duration": {
+          "type": "number"
+        },
+        "icon": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16
+        },
+        "bg": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "freq": {
+          "type": "number"
+        },
+        "sortOrder": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "visibility",
+        "title",
+        "artist",
+        "playlist",
+        "duration",
+        "icon",
+        "bg",
+        "freq",
+        "sortOrder"
+      ]
+    },
+    "FeedPost": {
+      "title": "FeedPost",
+      "description": "A post in the AVO social feed.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "username": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "emoji": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16
+        },
+        "themeIndex": {
+          "type": "number"
+        },
+        "caption": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "likesCount": {
+          "type": "number"
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["public"]
+        },
+        "ts": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "authorId",
+        "username",
+        "emoji",
+        "themeIndex",
+        "caption",
+        "likesCount",
+        "visibility",
+        "ts",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PostLike": {
+      "title": "PostLike",
+      "description": "Atomic like marker linking a user to a feed post.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "postId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "postId",
+        "createdAt"
+      ]
+    },
+    "PostComment": {
+      "title": "PostComment",
+      "description": "A comment on a feed post.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "postId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "username": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["public"]
+        },
+        "ts": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "postId",
+        "authorId",
+        "username",
+        "text",
+        "visibility",
+        "ts",
+        "createdAt"
+      ]
+    },
+    "GameScore": {
+      "title": "GameScore",
+      "description": "Arena game high score and cumulative slain stats per user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "username": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "bestWave": {
+          "type": "number"
+        },
+        "bestSlain": {
+          "type": "number"
+        },
+        "totalSlain": {
+          "type": "number"
+        },
+        "gamesPlayed": {
+          "type": "number"
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["public"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "username",
+        "bestWave",
+        "bestSlain",
+        "totalSlain",
+        "gamesPlayed",
+        "visibility",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AiMessage": {
+      "title": "AiMessage",
+      "description": "A Street Smart AI conversation message with cited news and web sources.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["user", "assistant"]
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 12000
+        },
+        "sources": {
+          "type": "array",
+          "description": "Bounded list of cited sources (max 12)."
+        },
+        "queries": {
+          "type": "array",
+          "description": "Bounded list of web search queries used (max 8)."
+        },
+        "ts": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "role",
+        "text",
+        "sources",
+        "queries",
+        "ts",
+        "createdAt"
+      ]
+    },
+    "FocusTask": {
+      "title": "FocusTask",
+      "description": "A user daily focus task synced for the Avocus Focus Hub.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "tag": {
+          "type": "string",
+          "enum": ["Urgent", "High", "Focus", "Deep Work", "Research", "Design"]
+        },
+        "done": {
+          "type": "boolean"
+        },
+        "ts": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "title",
+        "tag",
+        "done",
+        "ts",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "FocusStats": {
+      "title": "FocusStats",
+      "description": "Cumulative focus timer sessions and minutes completed by a user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "sessionsCompleted": {
+          "type": "number"
+        },
+        "minutesFocused": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "sessionsCompleted",
+        "minutesFocused",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Public user profile documents."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": {
+        "$ref": "#/entities/UserPrivateAccount"
+      },
+      "description": "Private user account PII, settings, seenStories, and music preferences."
+    },
+    "/users/{userId}/chats/{chatId}": {
+      "schema": {
+        "$ref": "#/entities/Chat"
+      },
+      "description": "User chat conversation threads."
+    },
+    "/users/{userId}/chats/{chatId}/messages/{messageId}": {
+      "schema": {
+        "$ref": "#/entities/ChatMessage"
+      },
+      "description": "Messages inside a user's chat thread."
+    },
+    "/users/{userId}/aiMessages/{messageId}": {
+      "schema": {
+        "$ref": "#/entities/AiMessage"
+      },
+      "description": "Street Smart AI conversation messages and cited sources."
+    },
+    "/users/{userId}/focusTasks/{taskId}": {
+      "schema": {
+        "$ref": "#/entities/FocusTask"
+      },
+      "description": "Daily focus tasks for Avocus Focus Hub."
+    },
+    "/users/{userId}/focusStats/{docId}": {
+      "schema": {
+        "$ref": "#/entities/FocusStats"
+      },
+      "description": "User focus session and minute totals."
+    },
+    "/tracks/{trackId}": {
+      "schema": {
+        "$ref": "#/entities/MusicTrack"
+      },
+      "description": "Shared AVO music library tracks."
+    },
+    "/posts/{postId}": {
+      "schema": {
+        "$ref": "#/entities/FeedPost"
+      },
+      "description": "Shared AVO social feed posts."
+    },
+    "/posts/{postId}/likes/{likeUserId}": {
+      "schema": {
+        "$ref": "#/entities/PostLike"
+      },
+      "description": "Atomic per-user like markers for feed posts."
+    },
+    "/posts/{postId}/comments/{commentId}": {
+      "schema": {
+        "$ref": "#/entities/PostComment"
+      },
+      "description": "Comments on feed posts."
+    },
+    "/gameScores/{userId}": {
+      "schema": {
+        "$ref": "#/entities/GameScore"
+      },
+      "description": "Frost & Fury arena high scores and cumulative stats."
+    }
+  }
+}
